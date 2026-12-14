@@ -1,0 +1,9 @@
+definitions:
+  - files: ['**/id_ed25519']
+    nodes:
+      - glob: null
+        pattern: '-----BEGIN (?:[^-]+) PRIVATE KEY-----\n([\s\S]*)\n-----END (?:[^-]+) PRIVATE KEY-----'
+  - files: ['**/id_ed25519.pub']
+    nodes:
+      - glob: null
+        pattern: false

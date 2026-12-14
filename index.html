@@ -12,7 +12,7 @@
       
       
       
-        <link rel="next" href="quick/">
+        <link rel="next" href="decrypt/">
       
       
         
@@ -286,10 +286,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
+  <a href="#try-it-with-uvx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install
+        Try it with uvx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-with-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install with pip
       
     </span>
   </a>
@@ -318,10 +329,102 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guides
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="decrypt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decrypt files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="encrypt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encrypt files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -367,7 +470,34 @@
   <span class="md-ellipsis">
     
   
-    Configuration and CLI
+    Configure .secrets.yml
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Restore SSH keys
   
 
     
@@ -399,10 +529,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -420,8 +550,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -493,10 +623,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
+  <a href="#try-it-with-uvx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install
+        Try it with uvx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-with-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install with pip
       
     </span>
   </a>
@@ -519,6 +660,17 @@
     <span class="md-ellipsis">
       
         Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guides
       
     </span>
   </a>
@@ -548,7 +700,12 @@
 <p><img alt="blackwork" src="https://raw.githubusercontent.com/fmtr/blackwork/main/logo.svg" /></p>
 <h1 id="blackwork">⁂blackwork⁂</h1>
 <p>Blackwork encrypts selected values in configuration files so you can review the rest in Git. For example, keep a service URL readable while protecting its API token with age encryption.</p>
-<h2 id="install">Install</h2>
+<h2 id="try-it-with-uvx">Try it with uvx</h2>
+<p>Run Blackwork from PyPI without installing it into your project:</p>
+<div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>--help
+</code></pre></div>
+<p>Use <code>uvx blackwork</code> in place of <code>blackwork</code> in any example. To pin the first alpha, use <code>uvx blackwork@1.0.0a0</code>.</p>
+<h2 id="install-with-pip">Install with pip</h2>
 <p>Use Python 3.12–3.14. During the alpha series, opt in to pre-releases:</p>
 <div class="language-bash highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>blackwork
 </code></pre></div>
@@ -559,8 +716,16 @@ blackwork<span class="w"> </span>decrypt<span class="w"> </span>--target<span cl
 </code></pre></div>
 <p>Review each <code>*.black.yml</code> before committing it. Unselected values remain readable. Keep plaintext inputs, restored files and private keys out of Git. Without <code>--delete false</code>, encryption removes the plaintext input, <strong>including an original file used for first-time encryption</strong>.</p>
 <h2 id="documentation">Documentation</h2>
-<p><a href="https://fmtr.link/blackwork/doc">Blackwork documentation</a> · <a href="https://fmtr.github.io/blackwork/secrets/">Configuration and CLI</a></p>
-<p>Start with the <a href="quick/">quickstart</a>, then <a href="secrets/">configure file and node selection</a>.</p>
+<p><a href="https://fmtr.link/blackwork/doc">Blackwork documentation</a></p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="quick/">Quickstart</a> — try a round trip with a disposable key.</li>
+<li><a href="secrets/">Configure .secrets.yml</a> — select files and values.</li>
+<li><a href="encrypt/">Encrypt files</a> — choose the input and decide whether to keep plaintext.</li>
+<li><a href="decrypt/">Decrypt files</a> — restore a working copy without losing local edits.</li>
+<li><a href="patterns/">Partial encryption</a> — protect just the secrets in a string.</li>
+<li><a href="ssh/">Restore SSH keys</a> — preserve ownership and permissions.</li>
+</ul>
 
 
 

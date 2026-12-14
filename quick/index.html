@@ -11,7 +11,7 @@
       
       
       
-        <link rel="prev" href="..">
+        <link rel="prev" href="../patterns/">
       
       
         <link rel="next" href="../secrets/">
@@ -252,6 +252,87 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../decrypt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decrypt files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encrypt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encrypt files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partial encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -315,10 +396,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install-and-create-a-temporary-key" class="md-nav__link">
+  <a href="#choose-a-runner-and-create-a-temporary-key" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install and create a temporary key
+        Choose a runner and create a temporary key
       
     </span>
   </a>
@@ -380,7 +461,34 @@
   <span class="md-ellipsis">
     
   
-    Configuration and CLI
+    Configure .secrets.yml
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Restore SSH keys
   
 
     
@@ -412,10 +520,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -433,8 +541,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -506,10 +614,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install-and-create-a-temporary-key" class="md-nav__link">
+  <a href="#choose-a-runner-and-create-a-temporary-key" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install and create a temporary key
+        Choose a runner and create a temporary key
       
     </span>
   </a>
@@ -571,14 +679,29 @@
 
 <h1 id="quickstart">Quickstart</h1>
 <p>Try a complete round trip in a new directory. Use a disposable token so you can check exactly what stays visible.</p>
-<h2 id="install-and-create-a-temporary-key">Install and create a temporary key</h2>
-<p>In an activated Python 3.12–3.14 virtual environment, run:</p>
+<h2 id="choose-a-runner-and-create-a-temporary-key">Choose a runner and create a temporary key</h2>
+<p>Use a Bash shell. Both routes create a fresh directory and a disposable age identity. The <code>uvx</code> route runs tools in isolation, so it uses <code>uv run</code> to make <code>pyrage</code> available for key generation.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uvx</label><label for="__tabbed_1_2">pip</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>--help
+mkdir<span class="w"> </span>blackwork-demo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>blackwork-demo
+<span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FMTR_AGE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>uv<span class="w"> </span>run<span class="w"> </span>--no-project<span class="w"> </span>--with<span class="w"> </span>pyrage<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from pyrage import x25519; print(x25519.Identity.generate())'</span><span class="k">)</span><span class="s2">"</span>
+</code></pre></div>
+<p>To pin the first alpha, replace <code>uvx blackwork</code> with <code>uvx blackwork@1.0.0a0</code> throughout.</p>
+</div>
+<div class="tabbed-block">
+<p>Activate a Python 3.12–3.14 virtual environment first.</p>
 <div class="language-bash highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>blackwork
 blackwork<span class="w"> </span>--help
 mkdir<span class="w"> </span>blackwork-demo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>blackwork-demo
 <span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FMTR_AGE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from pyrage import x25519; print(x25519.Identity.generate())'</span><span class="k">)</span><span class="s2">"</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p>Blackwork reads the <strong>private age identity</strong>, not a public recipient or a filename, from <code>FMTR_AGE_KEY</code>. Keep this shell open for the whole example.</p>
 <div class="admonition warning">
 <p class="admonition-title">Temporary key</p>
@@ -602,16 +725,38 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>apps/cedar/config.yaml.re
 <span class="s">YAML</span>
 </code></pre></div>
 <h2 id="encrypt-and-check-the-result">Encrypt and check the result</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uvx</label><label for="__tabbed_2_2">pip</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>encrypt<span class="w"> </span>--delete<span class="w"> </span><span class="nb">false</span>
+cat<span class="w"> </span>apps/cedar/config.yaml.black.yml
+</code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code>blackwork<span class="w"> </span>encrypt<span class="w"> </span>--delete<span class="w"> </span><span class="nb">false</span>
 cat<span class="w"> </span>apps/cedar/config.yaml.black.yml
 </code></pre></div>
+</div>
+</div>
+</div>
 <p>Look for <code>west</code> and the <code>credentials</code> and <code>token</code> keys. The value <code>demo-only</code> should be replaced by ciphertext. <code>--delete false</code> keeps the input for comparison.</p>
 <h2 id="restore-a-working-copy">Restore a working copy</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">uvx</label><label for="__tabbed_3_2">pip</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>decrypt<span class="w"> </span>--source<span class="w"> </span>apps<span class="w"> </span>--target<span class="w"> </span>restored<span class="w"> </span>--restore<span class="w"> </span><span class="nb">true</span>
+cat<span class="w"> </span>restored/cedar/config.yaml
+</code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code>blackwork<span class="w"> </span>decrypt<span class="w"> </span>--source<span class="w"> </span>apps<span class="w"> </span>--target<span class="w"> </span>restored<span class="w"> </span>--restore<span class="w"> </span><span class="nb">true</span>
 cat<span class="w"> </span>restored/cedar/config.yaml
 </code></pre></div>
+</div>
+</div>
+</div>
 <p>The restored token should be <code>demo-only</code>. The target mirrors the tree <strong>below</strong> <code>apps</code>, and <code>--restore true</code> removes the extra suffix. Without it, the output would be <code>restored/cedar/config.yaml.red.yml</code>.</p>
-<p>When finished with the demo, run <code>unset FMTR_AGE_KEY</code>. See <a href="../secrets/">Configuration and CLI</a> for the default deletion policy, file globs and overwrite rules.</p>
+<p>When finished with the demo, run <code>unset FMTR_AGE_KEY</code>. Next, <a href="../secrets/">choose which files to protect</a>, check <a href="../encrypt/">when plaintext is deleted</a> or review <a href="../decrypt/">overwrite rules</a>.</p>
 
 
 
