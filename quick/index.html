@@ -309,6 +309,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate an age identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../patterns/" class="md-nav__link">
         
   
@@ -520,10 +547,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -541,8 +568,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -680,16 +707,16 @@
 <h1 id="quickstart">Quickstart</h1>
 <p>Try a complete round trip in a new directory. Use a disposable token so you can check exactly what stays visible.</p>
 <h2 id="choose-a-runner-and-create-a-temporary-key">Choose a runner and create a temporary key</h2>
-<p>Use a Bash shell. Both routes create a fresh directory and a disposable age identity. The <code>uvx</code> route runs tools in isolation, so it uses <code>uv run</code> to make <code>pyrage</code> available for key generation.</p>
+<p>Use a Bash shell. Both routes create a fresh directory and a disposable age identity. Use a fresh shell so you don't replace an identity you already rely on.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uvx</label><label for="__tabbed_1_2">pip</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>--help
 mkdir<span class="w"> </span>blackwork-demo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>blackwork-demo
 <span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FMTR_AGE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>uv<span class="w"> </span>run<span class="w"> </span>--no-project<span class="w"> </span>--with<span class="w"> </span>pyrage<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from pyrage import x25519; print(x25519.Identity.generate())'</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">BLACKWORK_AGE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>uvx<span class="w"> </span>blackwork<span class="w"> </span>generate<span class="k">)</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span>BLACKWORK_AGE_KEY
 </code></pre></div>
-<p>To pin the first alpha, replace <code>uvx blackwork</code> with <code>uvx blackwork@1.0.0a0</code> throughout.</p>
 </div>
 <div class="tabbed-block">
 <p>Activate a Python 3.12–3.14 virtual environment first.</p>
@@ -697,12 +724,13 @@ mkdir<span class="w"> </span>blackwork-demo<span class="w"> </span><span class="
 blackwork<span class="w"> </span>--help
 mkdir<span class="w"> </span>blackwork-demo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>blackwork-demo
 <span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FMTR_AGE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from pyrage import x25519; print(x25519.Identity.generate())'</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">BLACKWORK_AGE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>blackwork<span class="w"> </span>generate<span class="k">)</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span>BLACKWORK_AGE_KEY
 </code></pre></div>
 </div>
 </div>
 </div>
-<p>Blackwork reads the <strong>private age identity</strong>, not a public recipient or a filename, from <code>FMTR_AGE_KEY</code>. Keep this shell open for the whole example.</p>
+<p><code>blackwork</code> reads the <strong>private age identity</strong>, not a public recipient or a filename, from <code>BLACKWORK_AGE_KEY</code>. Keep this shell open for the whole example.</p>
 <div class="admonition warning">
 <p class="admonition-title">Temporary key</p>
 <p>This example keeps the key only in your shell. For real data, store a recoverable copy in a secret manager outside the repository before encrypting anything. You need the same identity to decrypt later.</p>
@@ -756,7 +784,7 @@ cat<span class="w"> </span>restored/cedar/config.yaml
 </div>
 </div>
 <p>The restored token should be <code>demo-only</code>. The target mirrors the tree <strong>below</strong> <code>apps</code>, and <code>--restore true</code> removes the extra suffix. Without it, the output would be <code>restored/cedar/config.yaml.red.yml</code>.</p>
-<p>When finished with the demo, run <code>unset FMTR_AGE_KEY</code>. Next, <a href="../secrets/">choose which files to protect</a>, check <a href="../encrypt/">when plaintext is deleted</a> or review <a href="../decrypt/">overwrite rules</a>.</p>
+<p>When finished with the demo, run <code>unset BLACKWORK_AGE_KEY</code>. Next, <a href="../secrets/">choose which files to protect</a>, check <a href="../encrypt/">when plaintext is deleted</a> or review <a href="../decrypt/">overwrite rules</a>.</p>
 
 
 

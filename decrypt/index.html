@@ -389,6 +389,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate an age identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../patterns/" class="md-nav__link">
         
   
@@ -509,10 +536,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -530,8 +557,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -656,15 +683,15 @@
 
 
 <h1 id="decrypt-files">Decrypt files</h1>
-<p>Set <code>FMTR_AGE_KEY</code> to the same private age identity used for encryption. You don't need <code>.secrets.yml</code>. Omit <code>uvx</code> if you installed Blackwork with pip.</p>
+<p><a href="../generate/">Load the same identity</a> used for encryption via <code>BLACKWORK_AGE_KEY_FILE</code> or <code>BLACKWORK_AGE_KEY</code>. You don't need <code>.secrets.yml</code>. Omit <code>uvx</code> if you installed <code>blackwork</code> with pip.</p>
 <h2 id="create-an-editable-copy">Create an editable copy</h2>
 <div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>decrypt<span class="w"> </span>--source<span class="w"> </span>./encrypted<span class="w"> </span>--target<span class="w"> </span>./restored
 </code></pre></div>
-<p>Blackwork recursively mirrors the tree below <code>--source</code>. For example, <code>encrypted/app/config.yaml.black.yml</code> becomes <code>restored/app/config.yaml.red.yml</code>. The black file stays in place. Both directories default to the current directory.</p>
+<p><code>blackwork</code> recursively mirrors the tree below <code>--source</code>. For example, <code>encrypted/app/config.yaml.black.yml</code> becomes <code>restored/app/config.yaml.red.yml</code>. The black file stays in place. Both directories default to the current directory.</p>
 <h2 id="restore-the-original-format">Restore the original format</h2>
 <div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>decrypt<span class="w"> </span>--source<span class="w"> </span>./encrypted<span class="w"> </span>--target<span class="w"> </span>./restored<span class="w"> </span>--restore<span class="w"> </span><span class="nb">true</span>
 </code></pre></div>
-<p>This writes <code>restored/app/config.yaml</code> instead. Blackwork reconstructs the format from the filename, so comments and formatting may change.</p>
+<p>This writes <code>restored/app/config.yaml</code> instead. <code>blackwork</code> reconstructs the format from the filename, so comments and formatting may change.</p>
 <table>
 <thead>
 <tr>
@@ -692,7 +719,7 @@
 </tbody>
 </table>
 <h2 id="protect-local-edits">Protect local edits</h2>
-<p>By default, Blackwork skips targets newer than their black files and avoids rewriting identical data. If a target has the same timestamp or is older and its contents differ, Blackwork replaces it. Use a separate private target directory to compare local edits before <a href="../encrypt/">encrypting again</a>.</p>
+<p>By default, <code>blackwork</code> skips targets newer than their black files and avoids rewriting identical data. If a target has the same timestamp or is older and its contents differ, <code>blackwork</code> replaces it. Use a separate private target directory to compare local edits before <a href="../encrypt/">encrypting again</a>.</p>
 
 
 

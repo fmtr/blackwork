@@ -309,6 +309,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate an age identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../patterns/" class="md-nav__link">
         
   
@@ -509,10 +536,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -530,8 +557,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -679,20 +706,20 @@
 <p>Place the two black files under <code>encrypted/.ssh/</code>. Set their owner and group to the account that will use the keys. Git alone won't preserve those IDs or the distinction between <code>0600</code> and <code>0644</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">0600</span><span class="w"> </span>encrypted/.ssh/id_ed25519.black.yml
 chmod<span class="w"> </span><span class="m">0644</span><span class="w"> </span>encrypted/.ssh/id_ed25519.pub.black.yml
-ls<span class="w"> </span>-ln<span class="w"> </span>encrypted/.ssh/
+ls<span class="w"> </span>-l<span class="w"> </span>encrypted/.ssh/
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Check the source permissions first</p>
 <p><code>--preserve true</code> copies the black file’s <strong>current</strong> mode, owner and group, not metadata saved from the original plaintext. A world-readable black file produces world-readable plaintext even with a restrictive umask. Timestamps and ACLs aren't copied.</p>
 </div>
 <h2 id="restore-into-a-private-directory">Restore into a private directory</h2>
-<p>With <code>FMTR_AGE_KEY</code> set, run:</p>
+<p><a href="../generate/">Load the identity</a> with <code>BLACKWORK_AGE_KEY_FILE</code> or <code>BLACKWORK_AGE_KEY</code>, then run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
 uvx<span class="w"> </span>blackwork<span class="w"> </span>decrypt<span class="w"> </span>--source<span class="w"> </span>encrypted<span class="w"> </span>--target<span class="w"> </span>restored<span class="w"> </span>--restore<span class="w"> </span><span class="nb">true</span><span class="w"> </span>--preserve<span class="w"> </span><span class="nb">true</span>
-ls<span class="w"> </span>-ln<span class="w"> </span>restored/.ssh/
+ls<span class="w"> </span>-l<span class="w"> </span>restored/.ssh/
 </code></pre></div>
 <p>Expect <code>id_ed25519</code> with mode <code>0600</code> and <code>id_ed25519.pub</code> with mode <code>0644</code>. A deployment service running as root can assign the files to the staged owner instead of leaving them owned by root. Changing ownership requires sufficient privileges.</p>
-<p>Blackwork reapplies metadata to identical targets but skips newer targets entirely. See <a href="../decrypt/#protect-local-edits">decryption and overwrite rules</a> before using <code>--force true</code>.</p>
+<p><code>blackwork</code> reapplies metadata to identical targets but skips newer targets entirely. See <a href="../decrypt/#protect-local-edits">decryption and overwrite rules</a> before using <code>--force true</code>.</p>
 
 
 

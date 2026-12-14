@@ -11,7 +11,7 @@
       
       
       
-        <link rel="prev" href="../encrypt/">
+        <link rel="prev" href="../generate/">
       
       
         <link rel="next" href="../quick/">
@@ -306,6 +306,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate an age identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -498,10 +525,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -519,8 +546,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -643,7 +670,7 @@
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">glob</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service/connection</span>
 <span class="w">        </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="s">'user=([^;]+);token=([^;]+)'</span>
 </code></pre></div>
-<p><code>files</code> selects the input, <code>glob</code> selects a value inside it, and <code>pattern</code> selects <strong>which parts of that string to encrypt</strong>. Blackwork uses the first matching node, so put specific paths before a wildcard. If multiple file definitions match, the last definition wins.</p>
+<p><code>files</code> selects the input, <code>glob</code> selects a value inside it, and <code>pattern</code> selects <strong>which parts of that string to encrypt</strong>. <code>blackwork</code> uses the first matching node, so put specific paths before a wildcard. If multiple file definitions match, the last definition wins.</p>
 <h2 id="encrypt-two-parts-of-a-string">Encrypt two parts of a string</h2>
 <div class="language-bash highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s1">'service:'</span><span class="w"> </span><span class="s1">'  connection: "user=demo;token=demo-only"'</span><span class="w"> </span>&gt;<span class="w"> </span>app.yaml.red.yml
 uvx<span class="w"> </span>blackwork<span class="w"> </span>encrypt<span class="w"> </span>--delete<span class="w"> </span><span class="nb">false</span>
@@ -654,7 +681,7 @@ cat<span class="w"> </span>restored/app.yaml
 <p>With a pip installation, omit <code>uvx</code>. In the black file, expect <code>user=</code> and <code>;token=</code> separated and followed by ciphertext. The restored value should be <code>user=demo;token=demo-only</code>.</p>
 <ul>
 <li>Each <code>([^;]+)</code> captures one or more characters up to a semicolon. Both captures are encrypted separately. To keep the username visible, use <code>user=[^;]+;token=([^;]+)</code> instead.</li>
-<li>Use Python regular expressions. Blackwork adds <code>^</code> and <code>$</code>, so describe the whole string, not just the secret. Use single-quoted YAML strings so backslashes reach the regex engine unchanged.</li>
+<li>Use Python regular expressions. <code>blackwork</code> adds <code>^</code> and <code>$</code>, so describe the whole string, not just the secret. Use single-quoted YAML strings so backslashes reach the regex engine unchanged.</li>
 <li>Use <code>(?:...)</code> to group alternatives without encrypting them. Keep secret captures separate and non-overlapping. Text outside captures remains <strong>public</strong>.</li>
 </ul>
 <div class="admonition warning">

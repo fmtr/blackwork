@@ -409,6 +409,33 @@
   
   
     <li class="md-nav__item">
+      <a href="generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate an age identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="patterns/" class="md-nav__link">
         
   
@@ -529,10 +556,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -550,8 +577,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -698,28 +725,29 @@
 
 
 <p><img alt="blackwork" src="https://raw.githubusercontent.com/fmtr/blackwork/main/logo.svg" /></p>
-<h1 id="blackwork">⁂blackwork⁂</h1>
-<p>Blackwork encrypts selected values in configuration files so you can review the rest in Git. For example, keep a service URL readable while protecting its API token with age encryption.</p>
+<h1 id="blackwork"><code>⁂blackwork⁂</code></h1>
+<p><code>blackwork</code> encrypts selected values in configuration files so you can review the rest in Git. For example, keep a service URL readable while protecting its API token with age encryption.</p>
 <h2 id="try-it-with-uvx">Try it with uvx</h2>
-<p>Run Blackwork from PyPI without installing it into your project:</p>
+<p>Run <code>blackwork</code> from PyPI without installing it into your project:</p>
 <div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>--help
 </code></pre></div>
-<p>Use <code>uvx blackwork</code> in place of <code>blackwork</code> in any example. To pin the first alpha, use <code>uvx blackwork@1.0.0a0</code>.</p>
+<p>Use <code>uvx blackwork</code> in place of <code>blackwork</code> in any example. For a new project, <a href="https://fmtr.github.io/blackwork/generate/">generate an age identity</a> with <code>uvx blackwork generate --output "$HOME/blackwork.key"</code>. Keep it outside Git.</p>
 <h2 id="install-with-pip">Install with pip</h2>
 <p>Use Python 3.12–3.14. During the alpha series, opt in to pre-releases:</p>
 <div class="language-bash highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>blackwork
 </code></pre></div>
 <h2 id="first-use">First use</h2>
-<p>The <a href="https://fmtr.github.io/blackwork/quick/">quickstart</a> walks through creating a temporary key, defining a secret in <code>.secrets.yml</code> and checking the result. If you already have definitions and <code>FMTR_AGE_KEY</code> set, run:</p>
+<p>The <a href="https://fmtr.github.io/blackwork/quick/">quickstart</a> walks through creating a temporary key, defining a secret in <code>.secrets.yml</code> and checking the result. If you already have definitions, set <code>BLACKWORK_AGE_KEY_FILE</code> to the identity file path or <code>BLACKWORK_AGE_KEY</code> to the identity itself, then run:</p>
 <div class="language-bash highlight"><pre><span></span><code>blackwork<span class="w"> </span>encrypt<span class="w"> </span>--delete<span class="w"> </span><span class="nb">false</span>
 blackwork<span class="w"> </span>decrypt<span class="w"> </span>--target<span class="w"> </span>./restored
 </code></pre></div>
 <p>Review each <code>*.black.yml</code> before committing it. Unselected values remain readable. Keep plaintext inputs, restored files and private keys out of Git. Without <code>--delete false</code>, encryption removes the plaintext input, <strong>including an original file used for first-time encryption</strong>.</p>
 <h2 id="documentation">Documentation</h2>
-<p><a href="https://fmtr.link/blackwork/doc">Blackwork documentation</a></p>
+<p><a href="https://fmtr.link/blackwork/doc"><code>blackwork</code> documentation</a></p>
 <h2 id="guides">Guides</h2>
 <ul>
 <li><a href="quick/">Quickstart</a> — try a round trip with a disposable key.</li>
+<li><a href="generate/">Generate an age identity</a> — save a private key or create a disposable one.</li>
 <li><a href="secrets/">Configure .secrets.yml</a> — select files and values.</li>
 <li><a href="encrypt/">Encrypt files</a> — choose the input and decide whether to keep plaintext.</li>
 <li><a href="decrypt/">Decrypt files</a> — restore a working copy without losing local edits.</li>

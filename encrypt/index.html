@@ -14,7 +14,7 @@
         <link rel="prev" href="../decrypt/">
       
       
-        <link rel="next" href="../patterns/">
+        <link rel="next" href="../generate/">
       
       
         
@@ -345,7 +345,7 @@
   <a href="#which-file-does-blackwork-read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Which file does Blackwork read?
+        Which file does blackwork read?
       
     </span>
   </a>
@@ -367,6 +367,33 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate an age identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -498,10 +525,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -519,8 +546,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -595,7 +622,7 @@
   <a href="#which-file-does-blackwork-read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Which file does Blackwork read?
+        Which file does blackwork read?
       
     </span>
   </a>
@@ -634,11 +661,11 @@
 
 
 <h1 id="encrypt-files">Encrypt files</h1>
-<p>With <code>FMTR_AGE_KEY</code> set, run this from the directory you want to process. Omit <code>uvx</code> if you installed Blackwork with pip.</p>
+<p>With <a href="../generate/">an identity</a> set via <code>BLACKWORK_AGE_KEY_FILE</code> or <code>BLACKWORK_AGE_KEY</code>, run this from the directory you want to process. Omit <code>uvx</code> if you installed <code>blackwork</code> with pip.</p>
 <div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>encrypt<span class="w"> </span>--delete<span class="w"> </span><span class="nb">false</span>
 </code></pre></div>
-<p>Blackwork searches recursively below the current directory. Running from <code>apps/cedar</code> still uses <a href="../secrets/">repository-relative definitions</a> without changing other apps.</p>
-<h2 id="which-file-does-blackwork-read">Which file does Blackwork read?</h2>
+<p><code>blackwork</code> searches recursively below the current directory. Running from <code>apps/cedar</code> still uses <a href="../secrets/">repository-relative definitions</a> without changing other apps.</p>
+<h2 id="which-file-does-blackwork-read">Which file does <code>blackwork</code> read?</h2>
 <table>
 <thead>
 <tr>
@@ -667,9 +694,9 @@
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Deletion is the default</p>
-<p>Blackwork removes the input after writing or verifying the black file. This includes an original file used for first-time encryption. When both red and original files exist, only the red file is processed and the original remains on disk.</p>
+<p><code>blackwork</code> removes the input after writing or verifying the black file. This includes an original file used for first-time encryption. When both red and original files exist, only the red file is processed and the original remains on disk.</p>
 </div>
-<p>Blackwork decrypts the new data in memory and compares it with the input. If an existing black file already has the same data and encryption selection, Blackwork skips rewriting it. Default deletion still applies.</p>
+<p><code>blackwork</code> decrypts the new data in memory and compares it with the input. If an existing black file already has the same data and encryption selection, <code>blackwork</code> skips rewriting it. Default deletion still applies.</p>
 <p><a href="../decrypt/">Decrypt a working copy</a> to edit the values again.</p>
 
 
