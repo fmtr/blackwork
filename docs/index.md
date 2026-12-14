@@ -2,4 +2,11 @@
 README.md
 --8<--
 
-Start with the [quickstart](quick.md), then [configure file and node selection](secrets.md).
+## Guides
+
+- [Quickstart](quick.md) — try a round trip with a disposable key.
+- [Configure .secrets.yml](secrets.md) — select files and values.
+- [Encrypt files](encrypt.md) — choose the input and decide whether to keep plaintext.
+- [Decrypt files](decrypt.md) — restore a working copy without losing local edits.
+- [Partial encryption](patterns.md) — protect just the secrets in a string.
+- [Restore SSH keys](ssh.md) — preserve ownership and permissions.

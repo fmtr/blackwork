@@ -1,0 +1,5 @@
+definitions:
+  - files: ['app.yaml']
+    nodes:
+      - glob: service/connection
+        pattern: 'user=([^;]+);token=([^;]+)'

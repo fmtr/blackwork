@@ -4,7 +4,17 @@
 
 Blackwork encrypts selected values in configuration files so you can review the rest in Git. For example, keep a service URL readable while protecting its API token with age encryption.
 
-## Install
+## Try it with uvx
+
+Run Blackwork from PyPI without installing it into your project:
+
+```bash
+uvx blackwork --help
+```
+
+Use `uvx blackwork` in place of `blackwork` in any example. To pin the first alpha, use `uvx blackwork@1.0.0a0`.
+
+## Install with pip
 
 Use Python 3.12–3.14. During the alpha series, opt in to pre-releases:
 
@@ -25,4 +35,4 @@ Review each `*.black.yml` before committing it. Unselected values remain readabl
 
 ## Documentation
 
-[Blackwork documentation](https://fmtr.link/blackwork/doc) · [Configuration and CLI](https://fmtr.github.io/blackwork/secrets/)
+[Blackwork documentation](https://fmtr.link/blackwork/doc)
