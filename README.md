@@ -1,18 +1,18 @@
 ![blackwork](https://raw.githubusercontent.com/fmtr/blackwork/main/logo.svg)
 
-# ⁂blackwork⁂
+# `⁂blackwork⁂`
 
-Blackwork encrypts selected values in configuration files so you can review the rest in Git. For example, keep a service URL readable while protecting its API token with age encryption.
+`blackwork` encrypts selected values in configuration files so you can review the rest in Git. For example, keep a service URL readable while protecting its API token with age encryption.
 
 ## Try it with uvx
 
-Run Blackwork from PyPI without installing it into your project:
+Run `blackwork` from PyPI without installing it into your project:
 
 ```bash
 uvx blackwork --help
 ```
 
-Use `uvx blackwork` in place of `blackwork` in any example. To pin the first alpha, use `uvx blackwork@1.0.0a0`.
+Use `uvx blackwork` in place of `blackwork` in any example. For a new project, [generate an age identity](https://fmtr.github.io/blackwork/generate/) with `uvx blackwork generate --output "$HOME/blackwork.key"`. Keep it outside Git.
 
 ## Install with pip
 
@@ -24,7 +24,7 @@ pip install --pre blackwork
 
 ## First use
 
-The [quickstart](https://fmtr.github.io/blackwork/quick/) walks through creating a temporary key, defining a secret in `.secrets.yml` and checking the result. If you already have definitions and `FMTR_AGE_KEY` set, run:
+The [quickstart](https://fmtr.github.io/blackwork/quick/) walks through creating a temporary key, defining a secret in `.secrets.yml` and checking the result. If you already have definitions, set `BLACKWORK_AGE_KEY_FILE` to the identity file path or `BLACKWORK_AGE_KEY` to the identity itself, then run:
 
 ```bash
 blackwork encrypt --delete false
@@ -35,4 +35,4 @@ Review each `*.black.yml` before committing it. Unselected values remain readabl
 
 ## Documentation
 
-[Blackwork documentation](https://fmtr.link/blackwork/doc)
+[`blackwork` documentation](https://fmtr.link/blackwork/doc)

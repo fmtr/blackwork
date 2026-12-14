@@ -1,17 +1,31 @@
 import sys
 
 import pytest
-from corio.constants import Constants
 from corio.path import Path
 from pyrage import x25519
 
+from blackwork.cli import Env
 from blackwork.entrypoint import main
 
 
-def test_cli_round_trip(tmp_path, monkeypatch):
+@pytest.mark.parametrize('use_file', [True, False])
+def test_cli_round_trip(tmp_path, monkeypatch, capsys, use_file):
     repo = Path(tmp_path)
     monkeypatch.chdir(repo)
-    monkeypatch.setenv(Constants.FMTR_AGE_KEY_KEY, str(x25519.Identity.generate()))
+    monkeypatch.setattr(sys, 'argv', ['blackwork', 'generate'])
+    with pytest.raises(SystemExit) as result:
+        main()
+    assert result.value.code is None
+    captured = capsys.readouterr()
+    identity = x25519.Identity.from_str(captured.out.rstrip('\n'))
+    assert captured.out == f'{identity}\n'
+    assert str(identity) not in captured.err
+    if use_file:
+        path = repo / 'identity.key'
+        path.write_text(captured.out)
+        monkeypatch.setenv(Env.AGE_KEY_FILE, str(path))
+    else:
+        monkeypatch.setenv(Env.AGE_KEY, str(identity))
     definition = {'files': ['app.yaml'], 'nodes': ['auth/token']}
     (repo / '.secrets.yml').write_yaml({'definitions': [definition]})
     red = repo / 'app.yaml.red.yml'

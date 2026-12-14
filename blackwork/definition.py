@@ -6,9 +6,10 @@ from typing import Annotated, TYPE_CHECKING
 from corio import dm
 from corio.encrypt import EncryptorValuesSelect, Node
 from corio.iterator import flatten_tree
-from pydantic import BeforeValidator, Field
+from pydantic import BeforeValidator, Field, PrivateAttr
 
 if TYPE_CHECKING:
+    from blackwork.cli import Cli
     from corio.encrypt import Serializable
 
     type NodeFields = dict[str, str | bool | None]
@@ -32,12 +33,14 @@ class Definition(dm.Base):
 
     """
 
+    _config: Cli = PrivateAttr()
     files: list[str]
     nodes: list[Annotated[Node, BeforeValidator(expand_glob)]] = Field(default_factory=list)
 
     @cached_property
     def encryptor(self) -> EncryptorValuesSelect:
-        return EncryptorValuesSelect(nodes=self.nodes)
+        key = self._config.identity.get_secret_value()
+        return EncryptorValuesSelect(key=key, nodes=self.nodes)
 
     def is_keys_values_aligned(self, black: Serializable) -> bool:
         """

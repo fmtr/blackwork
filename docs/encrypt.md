@@ -1,14 +1,14 @@
 # Encrypt files
 
-With `FMTR_AGE_KEY` set, run this from the directory you want to process. Omit `uvx` if you installed Blackwork with pip.
+With [an identity](generate.md) set via `BLACKWORK_AGE_KEY_FILE` or `BLACKWORK_AGE_KEY`, run this from the directory you want to process. Omit `uvx` if you installed `blackwork` with pip.
 
 ```bash
 uvx blackwork encrypt --delete false
 ```
 
-Blackwork searches recursively below the current directory. Running from `apps/cedar` still uses [repository-relative definitions](secrets.md) without changing other apps.
+`blackwork` searches recursively below the current directory. Running from `apps/cedar` still uses [repository-relative definitions](secrets.md) without changing other apps.
 
-## Which file does Blackwork read?
+## Which file does `blackwork` read?
 
 | File | Role |
 | --- | --- |
@@ -26,8 +26,8 @@ uvx blackwork encrypt
 
 !!! warning "Deletion is the default"
 
-    Blackwork removes the input after writing or verifying the black file. This includes an original file used for first-time encryption. When both red and original files exist, only the red file is processed and the original remains on disk.
+    `blackwork` removes the input after writing or verifying the black file. This includes an original file used for first-time encryption. When both red and original files exist, only the red file is processed and the original remains on disk.
 
-Blackwork decrypts the new data in memory and compares it with the input. If an existing black file already has the same data and encryption selection, Blackwork skips rewriting it. Default deletion still applies.
+`blackwork` decrypts the new data in memory and compares it with the input. If an existing black file already has the same data and encryption selection, `blackwork` skips rewriting it. Default deletion still applies.
 
 [Decrypt a working copy](decrypt.md) to edit the values again.

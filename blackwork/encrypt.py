@@ -30,6 +30,7 @@ class Encrypt(sets.SubCommand):
         scope = Path.cwd()
         with logger.span(f'Encrypting secrets under "{scope}"...'):
             for path, definition in self.sources(scope).items():
+                definition._config = self._config
                 self.process_file(path, definition)
 
     def sources(self, scope: Path) -> dict[Path, Definition]:

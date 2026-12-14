@@ -3,12 +3,11 @@ import os
 import stat
 
 import pytest
-from corio.constants import Constants
 from corio.encrypt import EncryptorValues, Node
 from corio.path import Path
 from pyrage import x25519
 
-from blackwork.cli import Cli
+from blackwork.cli import Cli, Env
 from blackwork.decrypt import Decrypt
 from blackwork.definition import Definition
 from blackwork.encrypt import Encrypt
@@ -217,7 +216,7 @@ def test_encrypt_cli_loads_repo_config_but_scopes_work_to_nested_cwd(secrets_tre
     }
 
     key = str(x25519.Identity.generate())
-    monkeypatch.setenv(Constants.FMTR_AGE_KEY_KEY, key)
+    monkeypatch.setenv(Env.AGE_KEY, key)
     monkeypatch.chdir(tree.workspace)
 
     cli = Cli(_cli_parse_args=["encrypt"])
@@ -454,7 +453,7 @@ def test_encrypt_cli_parses_delete_option_without_secrets_file(tmp_path, monkeyp
 
 def test_encrypt_protects_unconfigured_root_scalar(tmp_path, monkeypatch):
     key = str(x25519.Identity.generate())
-    monkeypatch.setenv(Constants.FMTR_AGE_KEY_KEY, key)
+    monkeypatch.setenv(Env.AGE_KEY, key)
     monkeypatch.chdir(tmp_path)
 
     path_red = Path(tmp_path) / "bundle.yaml.red.yml"

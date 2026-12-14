@@ -4,6 +4,14 @@ import pytest
 
 from corio.path import Path
 
+from blackwork.cli import Env
+
+
+@pytest.fixture(autouse=True)
+def clear_identity(monkeypatch):
+    for name in Env:
+        monkeypatch.delenv(name, raising=False)
+
 
 @dataclass
 class SecretsTree:

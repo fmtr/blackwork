@@ -25,7 +25,7 @@ Place the two black files under `encrypted/.ssh/`. Set their owner and group to 
 ```bash
 chmod 0600 encrypted/.ssh/id_ed25519.black.yml
 chmod 0644 encrypted/.ssh/id_ed25519.pub.black.yml
-ls -ln encrypted/.ssh/
+ls -l encrypted/.ssh/
 ```
 
 !!! warning "Check the source permissions first"
@@ -34,14 +34,14 @@ ls -ln encrypted/.ssh/
 
 ## Restore into a private directory
 
-With `FMTR_AGE_KEY` set, run:
+[Load the identity](generate.md) with `BLACKWORK_AGE_KEY_FILE` or `BLACKWORK_AGE_KEY`, then run:
 
 ```bash
 umask 077
 uvx blackwork decrypt --source encrypted --target restored --restore true --preserve true
-ls -ln restored/.ssh/
+ls -l restored/.ssh/
 ```
 
 Expect `id_ed25519` with mode `0600` and `id_ed25519.pub` with mode `0644`. A deployment service running as root can assign the files to the staged owner instead of leaving them owned by root. Changing ownership requires sufficient privileges.
 
-Blackwork reapplies metadata to identical targets but skips newer targets entirely. See [decryption and overwrite rules](decrypt.md#protect-local-edits) before using `--force true`.
+`blackwork` reapplies metadata to identical targets but skips newer targets entirely. See [decryption and overwrite rules](decrypt.md#protect-local-edits) before using `--force true`.

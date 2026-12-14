@@ -1,14 +1,20 @@
+from __future__ import annotations
+
 import os
 import stat
 from functools import cached_property
+from typing import TYPE_CHECKING
 
 from corio import sets
 from corio.encrypt import EncryptorValues
 from corio.logs import logger
 from corio.path import Path
-from pydantic import Field
+from pydantic import Field, PrivateAttr
 
 from blackwork.paths import Suffix
+
+if TYPE_CHECKING:
+    from blackwork.cli import Cli
 
 
 class Decrypt(sets.SubCommand):
@@ -24,9 +30,11 @@ class Decrypt(sets.SubCommand):
     force: bool = False
     preserve: bool = False
 
+    _config: Cli = PrivateAttr()
+
     @cached_property
     def encryptor(self) -> EncryptorValues:
-        return EncryptorValues()
+        return EncryptorValues(key=self._config.identity.get_secret_value())
 
     async def run(self) -> None:
         with logger.span(f'Decrypting secrets from "{self.source}" to "{self.target}"...'):

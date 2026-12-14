@@ -1,6 +1,6 @@
 # Configure .secrets.yml
 
-Blackwork looks for `.secrets.yml` in the current directory and then its parents. Put it at the repository root so every subdirectory can use the same rules.
+`blackwork` looks for `.secrets.yml` in the current directory and then its parents. Put it at the repository root so every subdirectory can use the same rules.
 
 ```yaml
 --8<--
@@ -20,6 +20,6 @@ Use `apps/*/config.yaml` for one directory per app or `**/config.yaml` for any d
 
 !!! warning "An empty selection is not a catch-all"
 
-    A configured mapping with missing or empty `nodes` has no selected values. A typo in a node path can also leave secrets readable. An **unconfigured red file** is different: Blackwork warns and encrypts all values, including a root scalar. It ignores unconfigured raw files.
+    A configured mapping with missing or empty `nodes` has no selected values. A typo in a node path can also leave secrets readable. An **unconfigured red file** is different: `blackwork` warns and encrypts all values, including a root scalar. It ignores unconfigured raw files.
 
 [Encrypt with these rules](encrypt.md) and inspect the result before committing it.

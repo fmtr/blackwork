@@ -11,7 +11,7 @@ class Suffix(StrEnum):
 class BlackworkPaths(PackagePaths):
     """
 
-    Locate Blackwork's package metadata and settings.
+    Locate package metadata and settings for `blackwork`.
 
     """
 

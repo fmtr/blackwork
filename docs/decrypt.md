@@ -1,6 +1,6 @@
 # Decrypt files
 
-Set `FMTR_AGE_KEY` to the same private age identity used for encryption. You don't need `.secrets.yml`. Omit `uvx` if you installed Blackwork with pip.
+[Load the same identity](generate.md) used for encryption via `BLACKWORK_AGE_KEY_FILE` or `BLACKWORK_AGE_KEY`. You don't need `.secrets.yml`. Omit `uvx` if you installed `blackwork` with pip.
 
 ## Create an editable copy
 
@@ -8,7 +8,7 @@ Set `FMTR_AGE_KEY` to the same private age identity used for encryption. You don
 uvx blackwork decrypt --source ./encrypted --target ./restored
 ```
 
-Blackwork recursively mirrors the tree below `--source`. For example, `encrypted/app/config.yaml.black.yml` becomes `restored/app/config.yaml.red.yml`. The black file stays in place. Both directories default to the current directory.
+`blackwork` recursively mirrors the tree below `--source`. For example, `encrypted/app/config.yaml.black.yml` becomes `restored/app/config.yaml.red.yml`. The black file stays in place. Both directories default to the current directory.
 
 ## Restore the original format
 
@@ -16,7 +16,7 @@ Blackwork recursively mirrors the tree below `--source`. For example, `encrypted
 uvx blackwork decrypt --source ./encrypted --target ./restored --restore true
 ```
 
-This writes `restored/app/config.yaml` instead. Blackwork reconstructs the format from the filename, so comments and formatting may change.
+This writes `restored/app/config.yaml` instead. `blackwork` reconstructs the format from the filename, so comments and formatting may change.
 
 | Option | Default | Effect when enabled |
 | --- | --- | --- |
@@ -26,4 +26,4 @@ This writes `restored/app/config.yaml` instead. Blackwork reconstructs the forma
 
 ## Protect local edits
 
-By default, Blackwork skips targets newer than their black files and avoids rewriting identical data. If a target has the same timestamp or is older and its contents differ, Blackwork replaces it. Use a separate private target directory to compare local edits before [encrypting again](encrypt.md).
+By default, `blackwork` skips targets newer than their black files and avoids rewriting identical data. If a target has the same timestamp or is older and its contents differ, `blackwork` replaces it. Use a separate private target directory to compare local edits before [encrypting again](encrypt.md).

@@ -5,6 +5,7 @@ README.md
 ## Guides
 
 - [Quickstart](quick.md) — try a round trip with a disposable key.
+- [Generate an age identity](generate.md) — save a private key or create a disposable one.
 - [Configure .secrets.yml](secrets.md) — select files and values.
 - [Encrypt files](encrypt.md) — choose the input and decide whether to keep plaintext.
 - [Decrypt files](decrypt.md) — restore a working copy without losing local edits.

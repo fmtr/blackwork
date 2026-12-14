@@ -4,7 +4,7 @@ Try a complete round trip in a new directory. Use a disposable token so you can 
 
 ## Choose a runner and create a temporary key
 
-Use a Bash shell. Both routes create a fresh directory and a disposable age identity. The `uvx` route runs tools in isolation, so it uses `uv run` to make `pyrage` available for key generation.
+Use a Bash shell. Both routes create a fresh directory and a disposable age identity. Use a fresh shell so you don't replace an identity you already rely on.
 
 === "uvx"
 
@@ -12,10 +12,9 @@ Use a Bash shell. Both routes create a fresh directory and a disposable age iden
     uvx blackwork --help
     mkdir blackwork-demo && cd blackwork-demo
     umask 077
-    export FMTR_AGE_KEY="$(uv run --no-project --with pyrage python -c 'from pyrage import x25519; print(x25519.Identity.generate())')"
+    BLACKWORK_AGE_KEY="$(uvx blackwork generate)"
+    export BLACKWORK_AGE_KEY
     ```
-
-    To pin the first alpha, replace `uvx blackwork` with `uvx blackwork@1.0.0a0` throughout.
 
 === "pip"
 
@@ -26,10 +25,11 @@ Use a Bash shell. Both routes create a fresh directory and a disposable age iden
     blackwork --help
     mkdir blackwork-demo && cd blackwork-demo
     umask 077
-    export FMTR_AGE_KEY="$(python -c 'from pyrage import x25519; print(x25519.Identity.generate())')"
+    BLACKWORK_AGE_KEY="$(blackwork generate)"
+    export BLACKWORK_AGE_KEY
     ```
 
-Blackwork reads the **private age identity**, not a public recipient or a filename, from `FMTR_AGE_KEY`. Keep this shell open for the whole example.
+`blackwork` reads the **private age identity**, not a public recipient or a filename, from `BLACKWORK_AGE_KEY`. Keep this shell open for the whole example.
 
 !!! warning "Temporary key"
 
@@ -93,4 +93,4 @@ Look for `west` and the `credentials` and `token` keys. The value `demo-only` sh
 
 The restored token should be `demo-only`. The target mirrors the tree **below** `apps`, and `--restore true` removes the extra suffix. Without it, the output would be `restored/cedar/config.yaml.red.yml`.
 
-When finished with the demo, run `unset FMTR_AGE_KEY`. Next, [choose which files to protect](secrets.md), check [when plaintext is deleted](encrypt.md) or review [overwrite rules](decrypt.md).
+When finished with the demo, run `unset BLACKWORK_AGE_KEY`. Next, [choose which files to protect](secrets.md), check [when plaintext is deleted](encrypt.md) or review [overwrite rules](decrypt.md).
