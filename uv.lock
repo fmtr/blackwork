@@ -7,6 +7,11 @@ resolution-markers = [
     "python_full_version < '3.13'",
 ]
 
+[options]
+
+[options.prerelease-package]
+corio = "if-necessary"
+
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -18,7 +23,7 @@ wheels = [
 
 [[package]]
 name = "blackwork"
-version = "0.0.0"
+version = "1.0.0a0"
 source = { editable = "." }
 dependencies = [
     { name = "corio", extra = ["encrypt", "env-io", "logging", "sets", "vcs", "yaml"] },
