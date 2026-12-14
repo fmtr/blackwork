@@ -4,51 +4,82 @@ build-backend = "setuptools.build_meta"
 
 [tool.corio.metadata]
 version = "0.0.0"
-port = 0
+port = 33
 base = "python"
-description = "Audition tools for neurobonce"
+description = "Selectively encrypt and restore secrets in repository configuration files"
+keywords = ["secrets", "encryption", "age", "configuration", "YAML", "CLI"]
 org_github = "fmtr"
 org_friendly = "Frontmatter AI"
-is_client = false
-scripts = []
-services = []
-keywords = []
-is_pypi = false
+is_pypi = true
 is_dockerhub = false
+editables = ["corio"]
 
 [tool.corio.metadata.setup]
 
+[tool.corio.test-envs]
+dev = ["dev"]
+
 [tool.setuptools]
-package-dir = { "" = "." }
+include-package-data = false
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["auditions*"]
+include = ["blackwork*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"auditions" = ["pyproject.package.toml"]
+blackwork = ["pyproject.package.toml", "**/assets/**"]
+
+[tool.uv.config-settings-package.corio]
+editable_mode = "compat"
 
 [tool.uv.sources.corio]
 path = "../corio"
 editable = true
 
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.tox]
+requires = ["tox>=4.22", "tox-uv>=1"]
+env_list = ["prod"]
+
+[tool.tox.env.dev]
+description = "Run blackwork tests."
+deps = ["-e ../corio[encrypt,env.io,logging,sets,test,vcs,yaml]"]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["blackwork/tests"], extend = true}]]
+install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
+skip_install = true
+
+[tool.tox.env.prod]
+description = "Run blackwork tests."
+deps = ["corio[test]~=2.21.13"]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["blackwork/tests"], extend = true}]]
+install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
+
 [project]
-name = "auditions"
+name = "blackwork"
 version = "0.0.0"
-description = "Audition tools for neurobonce"
+description = "Selectively encrypt and restore secrets in repository configuration files"
 readme = "README.md"
 license = "Apache-2.0"
-keywords = []
+keywords = ["secrets", "encryption", "age", "configuration", "YAML", "CLI"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Intended Audience :: Developers", "Intended Audience :: System Administrators", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Topic :: Security :: Cryptography", "Topic :: System :: Systems Administration"]
 requires-python = ">=3.12,<3.15"
-dependencies = ["corio[dev]"]
+dependencies = ["corio[encrypt,env.io,logging,sets,vcs,yaml]~=2.21.13"]
+
+[project.optional-dependencies]
+test = ["corio[test]~=2.21.13"]
 
 [[project.authors]]
 name = "Frontmatter AI"
 email = "innovative.fowler@mask.pro.fmtr.dev"
 
 [project.urls]
-Homepage = "https://github.com/fmtr/auditions"
+Homepage = "https://github.com/fmtr/blackwork"
+Documentation = "https://fmtr.github.io/blackwork/"
+Source = "https://github.com/fmtr/blackwork"
+Issues = "https://github.com/fmtr/blackwork/issues"
 
 [project.scripts]
-"auditions" = "auditions.entrypoint:main"
+blackwork = "blackwork.entrypoint:main"
