@@ -445,6 +445,7 @@ def test_decrypt_defaults_source_and_target_to_cwd(tmp_path, monkeypatch):
 
 def test_encrypt_cli_parses_delete_option_without_secrets_file(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv(Env.AGE_KEY, str(x25519.Identity.generate()))
 
     cli = Cli(_cli_parse_args=["encrypt", "--delete", "false"])
 
@@ -472,6 +473,7 @@ def test_encrypt_protects_unconfigured_root_scalar(tmp_path, monkeypatch):
 
 def test_decrypt_cli_parses_documented_options_without_secrets_file(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv(Env.AGE_KEY, str(x25519.Identity.generate()))
 
     cli = Cli(
         _cli_parse_args=[

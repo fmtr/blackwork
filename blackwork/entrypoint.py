@@ -10,7 +10,7 @@ class Cli(cli.Cli, cli_parse_args=True):
 
 
 def main() -> None:
-    Cli().launch()
+    Cli.launch_cli()
 
 
 if __name__ == "__main__":

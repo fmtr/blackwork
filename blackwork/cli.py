@@ -1,17 +1,19 @@
 from enum import StrEnum
 from functools import cached_property
-from typing import ClassVar
+from typing import ClassVar, Self
 
 from corio import sets
 from corio.path import Path
-from pydantic import Field, SecretStr
+from pydantic import Field, PrivateAttr, SecretStr, model_validator
 from pydantic_settings import CLI_SUPPRESS, CliSubCommand
+from pyrage import IdentityError, x25519
 
 from blackwork.decrypt import Decrypt
 from blackwork.definition import Definition
 from blackwork.encrypt import Encrypt
 from blackwork.generate import Generate
 from blackwork.paths import paths
+from blackwork.public import Public
 
 
 class Env(StrEnum):
@@ -36,28 +38,43 @@ class Cli(sets.Base):
     )
     definitions: list[Definition] = Field(default_factory=list)
     generate: CliSubCommand[Generate]
+    public: CliSubCommand[Public]
     encrypt: CliSubCommand[Encrypt]
     decrypt: CliSubCommand[Decrypt]
 
-    def __init__(self, **kwargs) -> None:
-        super().__init__(**kwargs)
-        if self.encrypt:
-            self.encrypt._config = self
-        if self.decrypt:
-            self.decrypt._config = self
+    _identity: SecretStr = PrivateAttr()
 
-    @cached_property
+    @property
     def identity(self) -> SecretStr:
+        return self._identity
+
+    @model_validator(mode='after')
+    def validate_identity(self) -> Self:
+        command = self.public or self.encrypt or self.decrypt
+        if command is None:
+            return self
+        self._identity = self.load_identity()
+        command._config = self
+        return self
+
+    def load_identity(self) -> SecretStr:
         if self.age_key is not None and self.age_key_file is not None:
             raise ValueError(f'Set only one of {Env.AGE_KEY} and {Env.AGE_KEY_FILE}')
         if self.age_key_file is not None:
-            key = self.age_key_file.read_text().strip()
+            try:
+                key = self.age_key_file.read_text().strip()
+            except (OSError, UnicodeError):
+                raise ValueError(f'Cannot read the identity specified by {Env.AGE_KEY_FILE}') from None
         elif self.age_key is not None:
             key = self.age_key.get_secret_value().strip()
         else:
             raise ValueError(f'Set {Env.AGE_KEY} or {Env.AGE_KEY_FILE}')
         if not key:
             raise ValueError('Empty age identity')
+        try:
+            x25519.Identity.from_str(key)
+        except IdentityError:
+            raise ValueError('Invalid age X25519 identity') from None
         return SecretStr(key)
 
     @classmethod
