@@ -380,6 +380,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#show-the-public-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show the public key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#use-a-disposable-key" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -630,6 +641,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#show-the-public-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show the public key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#use-a-disposable-key" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -662,7 +684,7 @@
 
 <h1 id="generate-an-age-identity">Generate an age identity</h1>
 <p><code>blackwork</code> uses one private age X25519 identity for encryption and decryption. For an existing repository, use the original identity. A new key cannot decrypt existing files.</p>
-<p>Choose <strong>one</strong> setting: <code>BLACKWORK_AGE_KEY_FILE</code> for a file path or <code>BLACKWORK_AGE_KEY</code> for the private key itself. Setting both is an error. Keep private keys out of Git and <code>.secrets.yml</code>.</p>
+<p>Choose <strong>one</strong> setting: <code>BLACKWORK_AGE_KEY_FILE</code> for a file path or <code>BLACKWORK_AGE_KEY</code> for the private key itself. <code>public</code>, <code>encrypt</code> and <code>decrypt</code> validate the identity before processing any files. Missing, conflicting or invalid settings produce a usage error (exit status 2). <code>generate</code> does not require an identity. Keep private keys out of Git and <code>.secrets.yml</code>.</p>
 <h2 id="save-a-key-for-repeated-use">Save a key for repeated use</h2>
 <p>Choose a location outside the repository. Omit <code>uvx</code> if you installed <code>blackwork</code> with pip.</p>
 <div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>generate<span class="w"> </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/blackwork.key"</span>
@@ -670,6 +692,11 @@
 </code></pre></div>
 <p><code>blackwork</code> uses <code>pyrage</code> to generate a fresh identity and writes a single private key line without printing it. On Unix the new file is created with owner-only permissions (<code>0600</code>, subject to umask). The command refuses to overwrite an existing file.</p>
 <p>Back up the identity securely before encrypting real data. In a new shell, repeat only the <code>export</code> command. Use a file containing one private identity, not a public recipient. The <a href="https://github.com/FiloSottile/age">age CLI</a> can use the generated file with <code>-i</code>, but black YAML files are not standalone age messages.</p>
+<h2 id="show-the-public-key">Show the public key</h2>
+<p>With <code>BLACKWORK_AGE_KEY_FILE</code> or <code>BLACKWORK_AGE_KEY</code> set, run:</p>
+<div class="language-bash highlight"><pre><span></span><code>uvx<span class="w"> </span>blackwork<span class="w"> </span>public
+</code></pre></div>
+<p>This prints only the <code>age1…</code> recipient for your existing identity. You can share it with anyone who needs to encrypt a message for you using <code>age</code>. Keep the private identity secret. <code>blackwork encrypt</code> still needs the private identity to verify its output.</p>
 <h2 id="use-a-disposable-key">Use a disposable key</h2>
 <p>Without <code>--output</code>, the command writes the private identity to standard output. In a fresh shell, capture it directly as in the <a href="../quick/">quickstart</a>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span class="nv">BLACKWORK_AGE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>uvx<span class="w"> </span>blackwork<span class="w"> </span>generate<span class="k">)</span><span class="s2">"</span>
