@@ -16,10 +16,10 @@ Use `uvx blackwork` in place of `blackwork` in any example. For a new project, [
 
 ## Install with pip
 
-Use Python 3.12–3.14. During the alpha series, opt in to pre-releases:
+Use Python 3.12–3.14:
 
 ```bash
-pip install --pre blackwork
+pip install blackwork
 ```
 
 ## First use

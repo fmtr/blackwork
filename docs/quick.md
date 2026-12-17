@@ -21,7 +21,7 @@ Use a Bash shell. Both routes create a fresh directory and a disposable age iden
     Activate a Python 3.12–3.14 virtual environment first.
 
     ```bash
-    pip install --pre blackwork
+    pip install blackwork
     blackwork --help
     mkdir blackwork-demo && cd blackwork-demo
     umask 077
