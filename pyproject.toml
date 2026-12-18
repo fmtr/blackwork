@@ -53,7 +53,7 @@ skip_install = true
 
 [tool.tox.env.prod]
 description = "Run blackwork tests."
-deps = ["corio[test]~=2.21.14"]
+deps = ["corio[test]~=2.22.0"]
 commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["blackwork/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
@@ -66,10 +66,10 @@ license = "Apache-2.0"
 keywords = ["secrets", "encryption", "age", "configuration", "YAML", "CLI"]
 classifiers = ["Development Status :: 5 - Production/Stable", "Environment :: Console", "Intended Audience :: Developers", "Intended Audience :: System Administrators", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Topic :: Security :: Cryptography", "Topic :: System :: Systems Administration"]
 requires-python = ">=3.12,<3.15"
-dependencies = ["corio[encrypt,env.io,logging,sets,vcs,yaml]~=2.21.14"]
+dependencies = ["corio[encrypt,env.io,logging,sets,vcs,yaml]~=2.22.0"]
 
 [project.optional-dependencies]
-test = ["corio[test]~=2.21.14"]
+test = ["corio[test]~=2.22.0"]
 
 [[project.authors]]
 name = "Frontmatter AI"
