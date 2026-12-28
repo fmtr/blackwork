@@ -3,7 +3,7 @@ requires = ["setuptools>=82", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.corio.metadata]
-version = "1.0.1"
+version = "1.0.2"
 port = 33
 base = "python"
 description = "Selectively encrypt and restore secrets in repository configuration files"
@@ -53,23 +53,23 @@ skip_install = true
 
 [tool.tox.env.prod]
 description = "Run blackwork tests."
-deps = ["corio[test]~=2.22.0"]
+deps = ["corio[test]~=2.23.0"]
 commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["blackwork/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
 [project]
 name = "blackwork"
-version = "1.0.1"
+version = "1.0.2"
 description = "Selectively encrypt and restore secrets in repository configuration files"
 readme = "README.md"
 license = "Apache-2.0"
 keywords = ["secrets", "encryption", "age", "configuration", "YAML", "CLI"]
 classifiers = ["Development Status :: 5 - Production/Stable", "Environment :: Console", "Intended Audience :: Developers", "Intended Audience :: System Administrators", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Topic :: Security :: Cryptography", "Topic :: System :: Systems Administration"]
 requires-python = ">=3.12,<3.15"
-dependencies = ["corio[encrypt,env.io,logging,sets,vcs,yaml]~=2.22.0"]
+dependencies = ["corio[encrypt,env.io,logging,sets,vcs,yaml]~=2.23.0"]
 
 [project.optional-dependencies]
-test = ["corio[test]~=2.22.0"]
+test = ["corio[test]~=2.23.0"]
 
 [[project.authors]]
 name = "Frontmatter AI"
