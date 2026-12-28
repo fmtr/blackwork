@@ -39,6 +39,11 @@ class Definition(dm.Base):
 
     @cached_property
     def encryptor(self) -> EncryptorValuesSelect:
+        """
+
+        Build the value-selecting encryptor for this definition.
+
+        """
         key = self._config.identity.get_secret_value()
         return EncryptorValuesSelect(key=key, nodes=self.nodes)
 

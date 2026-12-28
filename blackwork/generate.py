@@ -16,6 +16,11 @@ class Generate(sets.SubCommand):
     output: Path | None = Field(default=None, description='Create a new private identity file instead of writing to stdout.')
 
     def run(self) -> None:
+        """
+
+        Write a new identity to stdout or create it at the output path.
+
+        """
         identity = x25519.Identity.generate()
         if self.output is None:
             print(identity)

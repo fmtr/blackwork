@@ -34,21 +34,41 @@ class Decrypt(sets.SubCommand):
 
     @cached_property
     def encryptor(self) -> EncryptorValues:
+        """
+
+        Build the value-encrypting decryptor for the configured identity.
+
+        """
         return EncryptorValues(key=self._config.identity.get_secret_value())
 
     async def run(self) -> None:
+        """
+
+        Decrypt every black file under the source tree.
+
+        """
         with logger.span(f'Decrypting secrets from "{self.source}" to "{self.target}"...'):
             for path in self.source.glob(f'**/*{Suffix.BLACK}'):
                 if path.is_file():
                     self.process_file(path)
 
     def target_path(self, path_black: Path) -> Path:
+        """
+
+        Map a black path to its red or plaintext target in the mirror tree.
+
+        """
         relative = path_black.relative_to(self.source)
         raw = relative.name.removesuffix(Suffix.BLACK)
         name = raw if self.restore else f'{raw}{Suffix.RED}'
         return self.target / relative.parent / name
 
     def process_file(self, path_black: Path) -> Path | None:
+        """
+
+        Decrypt one file, skipping it when the target is newer or identical.
+
+        """
         black = path_black.read_data()
         red = self.encryptor.decrypt(black)
         path_red = self.target_path(path_black)
@@ -69,6 +89,11 @@ class Decrypt(sets.SubCommand):
         return path_red
 
     def preserve_red(self, path_red: Path, path_black: Path) -> None:
+        """
+
+        Copy the black file's permissions and ownership onto the red file.
+
+        """
         if not self.preserve:
             return
         metadata = path_black.stat()

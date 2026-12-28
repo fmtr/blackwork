@@ -10,6 +10,11 @@ class Cli(cli.Cli, cli_parse_args=True):
 
 
 def main() -> None:
+    """
+
+    Parse arguments and run the selected blackwork command.
+
+    """
     Cli.launch_cli()
 
 

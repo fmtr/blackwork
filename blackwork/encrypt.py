@@ -27,6 +27,11 @@ class Encrypt(sets.SubCommand):
     _config: Cli = PrivateAttr()
 
     async def run(self) -> None:
+        """
+
+        Encrypt every red file resolved from the definitions in scope.
+
+        """
         scope = Path.cwd()
         with logger.span(f'Encrypting secrets under "{scope}"...'):
             for path, definition in self.sources(scope).items():

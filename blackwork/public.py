@@ -20,5 +20,10 @@ class Public(sets.SubCommand):
     _config: Cli = PrivateAttr()
 
     def run(self) -> None:
+        """
+
+        Print the public age recipient for the configured identity.
+
+        """
         key = self._config.identity.get_secret_value()
         print(Encryptor(key=key).public_key)

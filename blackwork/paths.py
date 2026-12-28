@@ -4,6 +4,12 @@ from corio import PackagePaths
 
 
 class Suffix(StrEnum):
+    """
+
+    File suffixes distinguishing plaintext (red) and encrypted (black) files.
+
+    """
+
     RED = '.red.yml'
     BLACK = '.black.yml'
 

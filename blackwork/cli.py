@@ -17,6 +17,12 @@ from blackwork.public import Public
 
 
 class Env(StrEnum):
+    """
+
+    Environment variables supplying the age identity.
+
+    """
+
     AGE_KEY = 'BLACKWORK_AGE_KEY'
     AGE_KEY_FILE = 'BLACKWORK_AGE_KEY_FILE'
 
@@ -46,10 +52,20 @@ class Cli(sets.Base):
 
     @property
     def identity(self) -> SecretStr:
+        """
+
+        The validated age identity for the active subcommand.
+
+        """
         return self._identity
 
     @model_validator(mode='after')
     def validate_identity(self) -> Self:
+        """
+
+        Load and inject the identity when a subcommand needs it.
+
+        """
         command = self.public or self.encrypt or self.decrypt
         if command is None:
             return self
@@ -58,6 +74,11 @@ class Cli(sets.Base):
         return self
 
     def load_identity(self) -> SecretStr:
+        """
+
+        Resolve the age identity from the key or key-file environment variable.
+
+        """
         if self.age_key is not None and self.age_key_file is not None:
             raise ValueError(f'Set only one of {Env.AGE_KEY} and {Env.AGE_KEY_FILE}')
         if self.age_key_file is not None:
@@ -79,6 +100,11 @@ class Cli(sets.Base):
 
     @classmethod
     def find_yaml_file(cls) -> Path | None:
+        """
+
+        Find the nearest secrets definition file above the working directory.
+
+        """
         try:
             return Path.cwd().find_up(cls.FILENAME)
         except FileNotFoundError:
@@ -86,5 +112,10 @@ class Cli(sets.Base):
 
     @cached_property
     def path_repo(self) -> Path:
+        """
+
+        Repository root containing the secrets definition, else the working directory.
+
+        """
         path = self.find_yaml_file()
         return path.parent if path else Path.cwd()
