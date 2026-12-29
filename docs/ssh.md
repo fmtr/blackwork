@@ -1,3 +1,7 @@
+---
+weight: -3
+---
+
 # Restore SSH keys
 
 OpenSSH can reject a private key that other users can read. To deploy a key pair, set the required permissions and ownership on the black files, then use `--restore true` for the filenames and `--preserve true` for the filesystem metadata.

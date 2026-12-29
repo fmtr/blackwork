@@ -1,3 +1,7 @@
+---
+weight: -9
+---
+
 # Quickstart
 
 Try a complete round trip in a new directory. Use a disposable token so you can check exactly what stays visible.

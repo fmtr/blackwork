@@ -1,3 +1,7 @@
+---
+weight: -7
+---
+
 # Configure .secrets.yml
 
 `blackwork` looks for `.secrets.yml` in the current directory and then its parents. Put it at the repository root so every subdirectory can use the same rules.

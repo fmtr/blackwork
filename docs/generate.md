@@ -1,3 +1,7 @@
+---
+weight: -8
+---
+
 # Generate an age identity
 
 `blackwork` uses one private age X25519 identity for encryption and decryption. For an existing repository, use the original identity. A new key cannot decrypt existing files.

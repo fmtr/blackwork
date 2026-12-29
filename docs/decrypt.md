@@ -1,3 +1,7 @@
+---
+weight: -5
+---
+
 # Decrypt files
 
 [Load the same identity](generate.md) used for encryption via `BLACKWORK_AGE_KEY_FILE` or `BLACKWORK_AGE_KEY`. You don't need `.secrets.yml`. Omit `uvx` if you installed `blackwork` with pip.

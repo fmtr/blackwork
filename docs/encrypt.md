@@ -1,3 +1,7 @@
+---
+weight: -6
+---
+
 # Encrypt files
 
 With [an identity](generate.md) set via `BLACKWORK_AGE_KEY_FILE` or `BLACKWORK_AGE_KEY`, run this from the directory you want to process. Omit `uvx` if you installed `blackwork` with pip.

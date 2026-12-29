@@ -1,3 +1,7 @@
+---
+weight: -4
+---
+
 # Partial encryption
 
 Use a pattern when one string contains both public text and secrets. For example, you can keep the labels in a connection string or the header and footer of an SSH private key readable. If you don't need those details in Git, omit `pattern` to encrypt the entire selected value.
