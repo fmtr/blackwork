@@ -7,6 +7,11 @@ resolution-markers = [
     "python_full_version < '3.13'",
 ]
 
+[options]
+
+[options.prerelease-package]
+corio = "if-necessary"
+
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -18,7 +23,7 @@ wheels = [
 
 [[package]]
 name = "blackwork"
-version = "1.0.2"
+version = "1.0.3a0"
 source = { editable = "." }
 dependencies = [
     { name = "corio", extra = ["encrypt", "env-io", "logging", "sets", "vcs", "yaml"] },
@@ -225,7 +230,7 @@ wheels = [
 
 [[package]]
 name = "corio"
-version = "2.23.0"
+version = "2.23.3"
 source = { editable = "../corio" }
 dependencies = [
     { name = "cached-classproperty" },
